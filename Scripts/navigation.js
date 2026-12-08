@@ -2,7 +2,8 @@ const navigationItems = {
   home: document.querySelector('.nav-home'),
   centers: document.querySelector('.nav-centers'),
   impact: document.querySelector('.nav-impact'),
-  contact: document.querySelector('.nav-contact')
+  contact: document.querySelector('.nav-contact'),
+  account: document.querySelector('.nav-account')
 };
 const navigationToggle = document.querySelector('.nav-toggle');
 const navigationLinks = Object.entries(navigationItems);
@@ -12,7 +13,9 @@ function updateSelectedNavigation() {
   const path = window.location.pathname.toLowerCase();
   let selected = 'home';
 
-  if(hash === '#how-it-works'){
+  if(path.endsWith('/account.html') || path.endsWith('/profile.html')){
+    selected = 'account';
+  } else if(hash === '#how-it-works'){
     selected = 'centers';
   } else if(hash === '#impact-container'){
     selected = 'impact';

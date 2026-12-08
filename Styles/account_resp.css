@@ -1,0 +1,44 @@
+@media (width <= 600px){
+  .account-page,
+  .profile-page{
+    width: calc(100% - 2rem);
+    margin: 2.5rem auto 4rem;
+  }
+
+  .account-page{
+    gap: 1.5rem;
+  }
+
+  .account-intro h1{
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+
+  .auth-card{
+    padding: 1.25rem;
+  }
+
+  .auth-form-row{
+    grid-template-columns: 1fr;
+  }
+
+  .profile-heading{
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .profile-heading > div{
+    flex: 1 1 calc(100% - 6rem);
+  }
+
+  .profile-heading .sign-out-button{
+    margin-left: 0;
+  }
+
+  .profile-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .account-settings{
+    grid-column: auto;
+  }
+}

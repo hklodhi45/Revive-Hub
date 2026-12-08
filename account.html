@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account - Revive Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="Styles/home.css">
+  <link rel="stylesheet" href="Styles/home_resp.css">
+  <link rel="stylesheet" href="Styles/account.css">
+  <link rel="stylesheet" href="Styles/account_resp.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <nav>
+    <a class="logo" href="./home.html" aria-label="Revive Hub home">
+      <svg width="60" height="86" viewBox="0 0 60 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M50.5378 38.1994C50.357 38.8596 50.0493 39.4815 49.5913 39.9901C47.2313 42.6104 44.0057 44.7312 40.5708 46.2929C37.5228 47.6787 35.9584 51.3999 37.6682 54.2787L52.0137 78.431C53.9933 81.764 51.5913 85.9844 47.7148 85.9844H45.8204C44.0698 85.9844 42.4467 85.0688 41.5412 83.5706L18.5848 45.5862C16.5709 42.2539 18.9704 38 22.864 38H27.9939C27.9976 38 28.0011 38.0021 28.0029 38.0054C28.0047 38.0087 28.0084 38.0108 28.0122 38.0108C32.6843 38.0512 32.4707 38.0861 37.953 35.4708C39.2508 34.8517 40.2287 33.7082 40.6278 32.3268L44.6547 18.3877C45.5783 15.1904 43.1791 12 39.8511 12H21.9769C20.929 12 19.8966 12.3162 19.0907 12.9859C14.9004 16.468 12.0001 21.4098 12 26.9424V80.9844C12 83.7458 9.76142 85.9844 7 85.9844H5C2.23858 85.9844 0 83.7458 0 80.9844V26.9424C0.000121943 18.4159 6.24238 3.54682 17.3829 0.173683C17.7896 0.0505443 18.2151 0 18.64 0H54.4464C57.7455 0 60.1403 3.13886 59.2688 6.32078L50.5378 38.1994Z" fill="white"/>
+      </svg>
+      <span><h4>REVIVE</h4><h5>HUB</h5></span>
+    </a>
+    <div class="navs">
+      <ul>
+        <li class="nav-home"><a href="./home.html">Home</a><button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-angle-down"></i></button></li>
+        <li class="nav-centers"><a href="./home.html#how-it-works">Centers</a></li>
+        <li class="nav-impact"><a href="./home.html#impact-container">Our Impact</a></li>
+        <li class="nav-contact"><a href="./contact.html">Contact</a></li>
+        <li class="nav-account"><a id="account-nav-link" href="./account.html">Account</a></li>
+      </ul>
+    </div>
+    <div class="theme"></div>
+  </nav>
+
+  <main class="account-page">
+    <div class="account-intro">
+      <p class="account-eyebrow">YOUR REVIVE HUB ACCOUNT</p>
+      <h1>Small actions.<br><span>Lasting impact.</span></h1>
+      <p>Sign in to manage your details and keep your device-revival journey in one place.</p>
+      <div class="account-promise"><i class="fa-solid fa-leaf"></i><span>One account for selling, donating, and making a difference.</span></div>
+    </div>
+
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="auth-card-heading">
+        <p class="account-eyebrow">WELCOME TO REVIVE HUB</p>
+        <h2 id="auth-title">Your account</h2>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button type="button" role="tab" id="login-tab" aria-controls="login-form" aria-selected="true" data-auth-mode="login">Sign in</button>
+        <button type="button" role="tab" id="register-tab" aria-controls="register-form" aria-selected="false" data-auth-mode="register">Create account</button>
+      </div>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+
+      <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="login-tab">
+        <label>Email address
+          <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+        </label>
+        <button class="account-submit" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+
+      <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="register-tab" hidden>
+        <label>Full name
+          <input type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="80" required>
+        </label>
+        <label>Email address
+          <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>Phone number
+          <input type="tel" name="phone" autocomplete="tel" placeholder="+91 98765 43210" maxlength="24" required>
+        </label>
+        <div class="auth-form-row">
+          <label>Password
+            <input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+          </label>
+          <label>Confirm password
+            <input type="password" name="password-confirmation" autocomplete="new-password" placeholder="Repeat password" minlength="8" required>
+          </label>
+        </div>
+        <button class="account-submit" type="submit">Create account <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+
+      <p class="account-demo-note"><i class="fa-solid fa-circle-info"></i> Demo account only: your profile is stored in this browser. This is not secure production authentication.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="content">
+      <div class="logo-container">
+        <a class="logo" href="./home.html" aria-label="Revive Hub home">
+          <svg width="60" height="86" viewBox="0 0 60 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M50.5378 38.1994C50.357 38.8596 50.0493 39.4815 49.5913 39.9901C47.2313 42.6104 44.0057 44.7312 40.5708 46.2929C37.5228 47.6787 35.9584 51.3999 37.6682 54.2787L52.0137 78.431C53.9933 81.764 51.5913 85.9844 47.7148 85.9844H45.8204C44.0698 85.9844 42.4467 85.0688 41.5412 83.5706L18.5848 45.5862C16.5709 42.2539 18.9704 38 22.864 38H27.9939C27.9976 38 28.0011 38.0021 28.0029 38.0054C28.0047 38.0087 28.0084 38.0108 28.0122 38.0108C32.6843 38.0512 32.4707 38.0861 37.953 35.4708C39.2508 34.8517 40.2287 33.7082 40.6278 32.3268L44.6547 18.3877C45.5783 15.1904 43.1791 12 39.8511 12H21.9769C20.929 12 19.8966 12.3162 19.0907 12.9859C14.9004 16.468 12.0001 21.4098 12 26.9424V80.9844C12 83.7458 9.76142 85.9844 7 85.9844H5C2.23858 85.9844 0 83.7458 0 80.9844V26.9424C0.000121943 18.4159 6.24238 3.54682 17.3829 0.173683C17.7896 0.0505443 18.2151 0 18.64 0H54.4464C57.7455 0 60.1403 3.13886 59.2688 6.32078L50.5378 38.1994Z" fill="white"/>
+          </svg>
+          <span><h4>REVIVE</h4><h5>HUB</h5></span>
+        </a>
+        <h2>Turn E-waste into new Possibilities</h2>
+      </div>
+      <ul><h3>EXPLORE</h3><li><a href="./home.html">Home</a></li><li><a href="./home.html#how-it-works">Revive Centers</a></li><li><a href="./home.html#impact-container">Our Impact</a></li><li>Green Guide</li></ul>
+      <ul><h3>TAKE ACTION</h3><li><a href="./details.html?m=Sell">Sell</a></li><li><a href="./details.html?m=Donate">Donate</a></li><li><a href="./home.html#partner">Partner with Us</a></li><li><a href="./contact.html">Contact Us</a></li><li><a href="./account.html">My Account</a></li></ul>
+      <ul><h3>CONNECT</h3><li>Instagram</li><li>Facebook</li><li>LinkedIn</li><li>GitHub</li></ul>
+    </div>
+    <div class="copyrights"><h4>&copy; 2026 ReviveHub. All rights reserved.</h4><div><h4>Privacy Policy</h4><h4>Terms of use</h4></div></div>
+  </footer>
+
+  <script src="Scripts/navigation.js"></script>
+  <script src="Scripts/account-nav.js"></script>
+  <script type="module" src="Scripts/account.js"></script>
+</body>
+</html>

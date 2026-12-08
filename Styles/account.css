@@ -1,0 +1,349 @@
+.account-page,
+.profile-page{
+  width: min(1120px, calc(100% - 3rem));
+  margin: 4rem auto 7rem;
+  font-family: inter, sans-serif;
+}
+
+.account-page{
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(440px, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-height: 34rem;
+}
+
+.account-intro{
+  max-width: 31rem;
+}
+
+.account-eyebrow{
+  color: #8bcf66;
+  font-family: sora, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.8rem;
+}
+
+.account-intro h1{
+  font-family: sora, sans-serif;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.account-intro h1 span,
+.profile-heading h1 span{
+  color: #6dff1e;
+}
+
+.account-intro > p:not(.account-eyebrow),
+.profile-heading > div > p:last-child{
+  color: #b6c8bc;
+  line-height: 1.7;
+}
+
+.account-promise{
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  color: #d3e1d7;
+  line-height: 1.5;
+}
+
+.account-promise i{
+  color: #6dff1e;
+  font-size: 1.25rem;
+}
+
+.auth-card,
+.profile-card{
+  background: linear-gradient(145deg, rgba(0, 49, 25, 0.88), rgba(0, 12, 7, 0.94));
+  border: 1px solid rgba(109, 255, 30, 0.2);
+  border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.28);
+}
+
+.auth-card{
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.auth-card-heading h2,
+.profile-card-heading h2{
+  font-family: sora, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.auth-tabs{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.3rem;
+  margin: 1.5rem 0 1rem;
+  border-radius: 0.75rem;
+  background: rgba(0, 8, 4, 0.72);
+}
+
+.auth-tabs button{
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: #aab9ae;
+  font: 500 0.9rem sora, sans-serif;
+  cursor: pointer;
+}
+
+.auth-tabs button[aria-selected="true"]{
+  background: #174e27;
+  color: #fff;
+  box-shadow: 0 0 1rem rgba(109, 255, 30, 0.12);
+}
+
+.auth-form,
+.profile-form{
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-form[hidden]{
+  display: none;
+}
+
+.auth-form label,
+.profile-form label{
+  display: grid;
+  gap: 0.45rem;
+  color: #e4eee6;
+  font-size: 0.84rem;
+}
+
+.auth-form input,
+.profile-form input{
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(145, 174, 139, 0.48);
+  border-radius: 0.65rem;
+  outline: none;
+  background: rgba(0, 8, 4, 0.58);
+  color: #fff;
+  font: 0.9rem inter, sans-serif;
+}
+
+.auth-form input:focus,
+.profile-form input:focus{
+  border-color: #6dff1e;
+  box-shadow: 0 0 0 3px rgba(109, 255, 30, 0.12);
+}
+
+.profile-form input[readonly]{
+  color: #aab9ae;
+  background: rgba(0, 8, 4, 0.34);
+}
+
+.auth-form-row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.account-submit{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.15rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #337d0c;
+  color: #fff;
+  font: 600 0.95rem sora, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.account-submit:hover{
+  background: #429918;
+  box-shadow: 0 0 1.25rem rgba(109, 255, 30, 0.2);
+}
+
+.auth-message,
+.profile-message{
+  min-height: 1.25rem;
+  margin: 0.5rem 0;
+  color: #ffaaa1;
+  font-size: 0.82rem;
+}
+
+.auth-message[data-state="success"],
+.profile-message[data-state="success"]{
+  color: #9ce779;
+}
+
+.account-demo-note{
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+  color: #9eafa2;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.account-demo-note i{
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  color: #8bcf66;
+}
+
+.profile-page{
+  min-height: 36rem;
+}
+
+.profile-heading{
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.profile-avatar{
+  display: grid;
+  flex: 0 0 4.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border: 1px solid #6dff1e;
+  border-radius: 50%;
+  background: #174e27;
+  color: #d9fbc8;
+  font: 600 1.8rem sora, sans-serif;
+}
+
+.profile-heading h1{
+  margin-bottom: 0.35rem;
+  font: 500 clamp(1.6rem, 3vw, 2.25rem) sora, sans-serif;
+}
+
+.profile-heading .sign-out-button{
+  margin-left: auto;
+}
+
+.profile-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.profile-card{
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.profile-card-heading{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.profile-card-heading .account-eyebrow{
+  margin-bottom: 0.45rem;
+}
+
+.profile-card-heading > i{
+  color: #8bcf66;
+  font-size: 1.25rem;
+}
+
+.profile-form{
+  gap: 1rem;
+}
+
+.profile-message{
+  margin: 0;
+}
+
+.activity-empty{
+  display: grid;
+  justify-items: center;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.activity-empty > i{
+  margin-bottom: 0.9rem;
+  color: #8bcf66;
+  font-size: 1.8rem;
+}
+
+.activity-empty h3,
+.activity-entry h3{
+  margin-bottom: 0.5rem;
+  font: 500 1rem sora, sans-serif;
+}
+
+.activity-empty p,
+.account-settings > p,
+.activity-entry p{
+  max-width: 25rem;
+  color: #aab9ae;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.activity-empty a{
+  margin-top: 1.2rem;
+  color: #9ce779;
+  font-size: 0.85rem;
+}
+
+.activity-empty a i{
+  margin-left: 0.35rem;
+}
+
+.activity-entry{
+  padding: 1rem 0;
+  border-top: 1px solid rgba(145, 174, 139, 0.2);
+}
+
+.account-settings{
+  grid-column: 1 / -1;
+}
+
+.account-settings .sign-out-button{
+  margin-top: 1.25rem;
+}
+
+.sign-out-button{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.7rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(145, 174, 139, 0.48);
+  border-radius: 0.65rem;
+  background: transparent;
+  color: #e4eee6;
+  font: 500 0.85rem sora, sans-serif;
+  cursor: pointer;
+}
+
+.sign-out-button:hover{
+  border-color: #6dff1e;
+  color: #9ce779;
+}
+
+@media (width <= 850px){
+  .account-page{
+    grid-template-columns: 1fr;
+    max-width: 42rem;
+    gap: 2rem;
+  }
+
+  .account-intro{
+    max-width: 38rem;
+  }
+}
