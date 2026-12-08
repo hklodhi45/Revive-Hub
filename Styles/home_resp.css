@@ -117,6 +117,19 @@
     font-size: 0.85rem;
   }
 
+  /* contact */
+  .contact{
+    margin: 3rem auto;
+    padding: 2rem 1.5rem;
+  }
+  .contact-content{
+    gap: 1.25rem;
+  }
+  .contact-info,
+  .contact-form{
+    padding: 1.5rem;
+  }
+
   /* footer */
   footer .content{
     display: grid;
@@ -165,23 +178,31 @@
     justify-content: flex-end;
     align-items: flex-end;
   }
+  .navs ul .nav-current{
+    order: 0;
+  }
   .navs ul li{
     margin: 1rem;
   }
-  .navs ul i{
-    display: block;
+  .navs ul .nav-toggle{
+    display: grid;
     position: absolute;
     top: 3.5rem;
     left: 50%;
     transform: translateX(-50%);
+    padding: 0.25rem 0.75rem;
+    border: 0;
+    background: transparent;
+    color: #fff;
     cursor: pointer;
   }
   .navs ul .other{
+    order: 1;
     margin: 0.5rem;
     background-color: #00331acc;
     transform: translateY(-12rem);
     transition: transform 1s ease;
-    z-index: -4;
+    z-index: 1;
   }
   .navs ul .open{
     transform: translateY(0rem);
@@ -420,6 +441,21 @@
     margin-top: 1rem;
   }
 
+  /* contact */
+  .contact{
+    margin: 2.5rem auto;
+    padding: 1.5rem 1.25rem;
+  }
+  .contact-heading{
+    margin-bottom: 2rem;
+  }
+  .contact-heading h1{
+    font-size: 1.6rem;
+  }
+  .contact-content{
+    grid-template-columns: 1fr;
+  }
+
   /* footer */
   footer .content{
     grid-template-columns: repeat(2, 1fr);
@@ -486,7 +522,7 @@
   .navs ul li{
     font-size: 0.75rem;
   }
-  .navs ul li input[type="radio"]:checked + label{
+  .navs ul li a.active{
     font-size: 1rem;
     padding: 0.4rem 1rem;
   }
@@ -664,6 +700,27 @@
   }
   .partner .card-container{
     margin-top: 0.5rem;
+  }
+
+  /* contact */
+  .contact{
+    padding: 1rem;
+  }
+  .contact-heading h1{
+    font-size: 1.35rem;
+  }
+  .contact-intro{
+    font-size: 0.75rem;
+  }
+  .contact-info,
+  .contact-form{
+    padding: 1.25rem;
+  }
+  .contact-form-row{
+    grid-template-columns: 1fr;
+  }
+  .contact-detail strong{
+    font-size: 0.75rem;
   }
 
   /* footer */

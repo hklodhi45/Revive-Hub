@@ -11,11 +11,17 @@
   src: url(../Fonts/Inter.ttf);
 }
 
+html, body{
+  overflow-x: hidden;
+}
+
 .navs{
   padding: 0rem 12rem;
 }
 .navs ul{
   justify-content: space-between;
+  position: relative;
+  --progress-line-offset: 2.5rem;
 }
 .navs ul li{
   background-image: none;
@@ -27,6 +33,22 @@
   margin: 1.5rem 0rem;
   display: flex;
   justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.navs ul::before{
+  content: "";
+  position: absolute;
+  top: var(--progress-line-offset);
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background-color: #337D0C;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.navs .steps{
+  display: none;
 }
 .navs label{
   display: flex;
@@ -63,15 +85,6 @@ label h6 i{
 }
 .crr-step + label h5{
   color: #6dff1e;
-}
-.navs .bar{
-  width: 80%;
-  height: 2px;
-  background-color: #337D0C;
-  justify-self: center;
-  position: relative;
-  top: 58%;
-  z-index: -10;
 }
 .hero b {
   color: #6DFF1E;

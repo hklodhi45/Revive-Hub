@@ -22,22 +22,20 @@
     </div>
     <div class="navs">
       <ul>
-        <li>
-          <input type="radio" name="navs" id="Home" checked>
-          <label>Home</label>
+        <li class="nav-home">
+          <a class="active" href="./home.html" aria-current="page">Home</a>
+          <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-angle-down"></i>
+          </button>
         </li>
-        <i class="fa-solid fa-angle-down"></i>
-        <li class="other">
-          <input type="radio" name="navs" id="Centers">
-          <label>Centers</label>
+        <li class="nav-centers">
+          <a href="./home.html#how-it-works">Centers</a>
         </li>
-        <li class="other">
-          <input type="radio" name="navs" id="Our-Impact">
-          <label>Our Impact</label>
+        <li class="nav-impact">
+          <a href="./home.html#impact-container">Our Impact</a>
         </li>
-        <li class="other">
-          <input type="radio" name="navs" id="Contact">
-          <label>Contact</label>
+        <li class="nav-contact">
+          <a href="./contact.html">Contact</a>
         </li>
       </ul>
     </div>
@@ -87,7 +85,7 @@
     </div>
   </div>
 
-  <div class="how-it-works">
+  <div class="how-it-works" id="how-it-works">
     <button>How it works?</button>
     <div class="map"></div>
   </div>
@@ -134,7 +132,7 @@
      <!-- <i class="fa-solid fa-recycle"></i> -->
 
 
-  <div class="impact-container">
+  <div class="impact-container" id="impact-container">
     <div class="impact">
       <h1>Our Impact</h1>
       <div class="impacts">
@@ -161,14 +159,14 @@
     </div>
   </div>
 
-  <div class="partner">
+  <div class="partner" id="partner">
     <h1 class="gsap-move-up">PARTNER WITH US</h1>
     <div class="bar gsap-move-up"></div>
     <div class="partner-hero gsap-move-up">Let’s Build a greener future together</div>
-    <div class="explore-btn partner-btn gsap-move-up">
+    <a href="./contact.html" class="explore-btn partner-btn gsap-move-up">
       <h3>Become a partner</h3>
       <i class="fa-solid fa-arrow-right"></i>
-    </div>
+    </a>
     <p class="gsap-move-up">
       Partner with Revive Hub to make e-waste management simpler, more responsible, and more sustainable. Whether you're a business, institution, retailer, or recycling partner, there's a place for you in the Revive Hub ecosystem.
     </p>
@@ -217,17 +215,17 @@
       </div>
       <ul>
         <h3>EXPLORE</h3>
-        <li>Home</li>
-        <li>Revive Centers</li>
-        <li>Our Impact</li>
+        <li><a href="./home.html">Home</a></li>
+        <li><a href="./home.html#how-it-works">Revive Centers</a></li>
+        <li><a href="./home.html#impact-container">Our Impact</a></li>
         <li>Green Guide</li>
       </ul>
       <ul>
         <h3>TAKE ACTION</h3>
-        <li>Sell</li>
-        <li>Donate</li>
-        <li>Partner with Us</li>
-        <li>Contact Us</li>
+        <li><a href="./details.html?m=Sell">Sell</a></li>
+        <li><a href="./details.html?m=Donate">Donate</a></li>
+        <li><a href="./home.html#partner">Partner with Us</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
       </ul>
       <ul>
         <h3>CONNECT</h3>
@@ -250,6 +248,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="Scripts/navigation.js"></script>
   <script src="Scripts/home.js"></script>
 </body>
 </html>

@@ -1,3 +1,68 @@
+@media (width <= 785px) {
+  html, body{
+    width: 100%;
+    overflow-x: hidden;
+  }
+  nav .logo{
+    width: 20%;
+  }
+  nav .navs{
+    width: 80%;
+    padding: 0;
+  }
+  nav .theme{
+    display: none;
+  }
+  nav .navs ul{
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    --progress-line-offset: 1.75rem;
+  }
+  nav .navs ul li{
+    width: 20%;
+    margin: 0.75rem 0;
+    padding: 0;
+  }
+  main{
+    width: 100vw;
+  }
+  main > section{
+    width: 100vw;
+    padding: 0 2rem;
+    margin: 4rem 0 6rem;
+  }
+  .details .input-container{
+    width: 45%;
+  }
+  .condition,
+  .value{
+    padding: 0 2rem;
+  }
+  .method-choice{
+    gap: 2rem;
+  }
+  .method-choice label{
+    padding: 1rem 2rem;
+  }
+}
+
+@media (width <= 600px) {
+  .condition{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.5rem;
+  }
+  .condition .input-container{
+    width: 100%;
+  }
+  .method-choice{
+    flex-direction: column;
+  }
+}
+
 @media (width <= 448px) {
   html, body {
   width: 100%;
@@ -15,15 +80,16 @@
   nav .logo, .theme{
     display: none;
   }
-  .navs{
+  nav .navs{
     padding: 0;
     width: 100%;
   }
-  .navs ul{
+  nav .navs ul{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     width: 100vw;
+    --progress-line-offset: 1.5rem;
   }
   .navs h6{
     width: 1.5rem;
@@ -32,13 +98,6 @@
   .navs h5{
     font-size: 0.45rem;
   }
-  .navs .bar{
-    justify-content: start;
-    width: 80vw;
-    top: 52%;
-    left: 40vw;
-  }
-
   .elements{
     margin: 1rem 0rem;
   }

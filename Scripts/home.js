@@ -1,13 +1,3 @@
-// nav dropdown
-let navDropdown = document.querySelector('.navs ul i');
-let otherNavs = document.querySelectorAll('.navs ul .other');
-
-navDropdown.addEventListener('click', () => {
-  otherNavs.forEach((E)=>{
-    E.classList.toggle('open');
-  });
-})
-
 // hero fade in-out animation
 let hero = document.querySelector('.hero');
 
@@ -195,14 +185,6 @@ moveUp.forEach((element) => {
     }
   });
 });
-
-// footer 
-let footerLinks = document.querySelectorAll('footer li');
-
-footerLinks.forEach(link => {
-  let value = link.innerText;
-  link.innerHTML = `<i class="fa-solid fa-angle-right"></i> ${value} `;
-})
 
 // footer animation
 let content = document.querySelectorAll('footer .content ul');
