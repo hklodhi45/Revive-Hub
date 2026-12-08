@@ -2,8 +2,7 @@ const navigationItems = {
   home: document.querySelector('.nav-home'),
   centers: document.querySelector('.nav-centers'),
   impact: document.querySelector('.nav-impact'),
-  contact: document.querySelector('.nav-contact'),
-  account: document.querySelector('.nav-account')
+  contact: document.querySelector('.nav-contact')
 };
 const navigationToggle = document.querySelector('.nav-toggle');
 const navigationLinks = Object.entries(navigationItems);
@@ -11,15 +10,14 @@ const navigationLinks = Object.entries(navigationItems);
 function updateSelectedNavigation() {
   const hash = window.location.hash;
   const path = window.location.pathname.toLowerCase();
-  let selected = 'home';
+  const isProfilePage = path.endsWith('/account.html') || path.endsWith('/profile.html');
+  let selected = isProfilePage ? null : 'home';
 
-  if(path.endsWith('/account.html') || path.endsWith('/profile.html')){
-    selected = 'account';
-  } else if(hash === '#how-it-works'){
+  if(!isProfilePage && hash === '#how-it-works'){
     selected = 'centers';
-  } else if(hash === '#impact-container'){
+  } else if(!isProfilePage && hash === '#impact-container'){
     selected = 'impact';
-  } else if(path.endsWith('/contact.html') || hash === '#contact'){
+  } else if(!isProfilePage && (path.endsWith('/contact.html') || hash === '#contact')){
     selected = 'contact';
   }
 
@@ -39,7 +37,12 @@ function updateSelectedNavigation() {
     }
   });
 
-  navigationItems[selected].append(navigationToggle);
+  const toggleHost = navigationItems[selected] || navigationItems.home;
+  if (!selected) {
+    toggleHost.classList.add('nav-current');
+    toggleHost.classList.remove('other');
+  }
+  toggleHost.append(navigationToggle);
   navigationToggle.setAttribute('aria-expanded', 'false');
 }
 

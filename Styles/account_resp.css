@@ -26,7 +26,7 @@
     flex-wrap: wrap;
   }
 
-  .profile-heading > div{
+  .profile-heading > div:not(.profile-avatar){
     flex: 1 1 calc(100% - 6rem);
   }
 

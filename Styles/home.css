@@ -105,6 +105,34 @@ nav{
 }
 .theme{
   width: 15%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 1.5rem;
+}
+.profile-control{
+  min-height: 2.4rem;
+  padding: 0.45rem 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid #337d0c;
+  border-radius: 3rem;
+  background-image: radial-gradient(#00311966, #00331acc);
+  color: #e8ffe8;
+  font-family: sora;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.profile-control i{
+  color: #b9edb9;
+}
+.profile-control:hover,
+.profile-control:focus-visible{
+  background-color: #174e27;
+  box-shadow: 0 0 0.75rem #6dff1e55;
 }
 
 /* Hero */

@@ -170,6 +170,12 @@
   }
   nav .theme{
     width: 40%;
+    padding-right: 1rem;
+  }
+  .profile-control{
+    min-height: 2.2rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.68rem;
   }
   .navs ul{
     flex-direction: column;

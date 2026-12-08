@@ -338,12 +338,6 @@ main > section{
   font-weight: 300;
   text-align: center;
 }
-.photo-note{
-  margin-top: 0.5rem;
-  color: #aab9ae;
-  font-size: 0.7rem;
-  line-height: 1.4;
-}
 .condition .step-message{
   margin-top: 0.75rem;
 }

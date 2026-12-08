@@ -183,21 +183,6 @@
   color: #9ce779;
 }
 
-.account-demo-note{
-  display: flex;
-  gap: 0.55rem;
-  margin-top: 1.25rem;
-  color: #9eafa2;
-  font-size: 0.72rem;
-  line-height: 1.55;
-}
-
-.account-demo-note i{
-  flex: 0 0 auto;
-  margin-top: 0.15rem;
-  color: #8bcf66;
-}
-
 .profile-page{
   min-height: 36rem;
 }
