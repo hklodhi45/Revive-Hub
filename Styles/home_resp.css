@@ -173,9 +173,12 @@
     padding-right: 1rem;
   }
   .profile-control{
+    width: 2.2rem;
     min-height: 2.2rem;
-    padding: 0.4rem 0.65rem;
-    font-size: 0.68rem;
+    padding: 0.4rem;
+  }
+  .profile-control span{
+    display: none;
   }
   .navs ul{
     flex-direction: column;

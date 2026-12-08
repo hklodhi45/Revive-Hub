@@ -1,4 +1,5 @@
 import detailsData from '../Data/details.js';
+import { getSignedInEmail } from './account-store.js';
 
 const heroH1 = document.querySelector('.hero .text h1');
 const heroH2 = document.querySelector('.hero .text h2');
@@ -21,6 +22,18 @@ let currentTranslate = 0;
 let currentStep = 0;
 let selectedDevice = '';
 const steps = document.getElementsByClassName('steps');
+
+function ensureSignedIn() {
+  if (getSignedInEmail()) {
+    return true;
+  }
+
+  sessionStorage.setItem('reviveHubPendingAction', type);
+  window.location.replace('./account.html?mode=login');
+  return false;
+}
+
+ensureSignedIn();
 
 function setStepMessage(id, message) {
   const messageElement = document.querySelector(`#${id}`);
@@ -152,7 +165,7 @@ gsap.to(hero, {
 
 deviceCards.forEach((card) => {
   card.addEventListener('click', () => {
-    if (currentStep !== 0) {
+    if (!ensureSignedIn() || currentStep !== 0) {
       return;
     }
     selectedDevice = card.querySelector('h4').textContent.trim();
@@ -162,6 +175,10 @@ deviceCards.forEach((card) => {
 
 document.querySelectorAll('.continue-btn').forEach((button) => {
   button.addEventListener('click', () => {
+    if (!ensureSignedIn()) {
+      return;
+    }
+
     const sectionIndex = sections.indexOf(button.closest('section'));
     if (sectionIndex !== currentStep) {
       return;
@@ -226,7 +243,7 @@ backBtn.addEventListener('click', () => {
 });
 
 submissionButton.addEventListener('click', () => {
-  if (currentStep !== 4 || !validateDeliveryMethod()) {
+  if (!ensureSignedIn() || currentStep !== 4 || !validateDeliveryMethod()) {
     return;
   }
 

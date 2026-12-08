@@ -18,6 +18,14 @@ function showMessage(message, type = 'error') {
   authMessage.dataset.state = type;
 }
 
+function getPostLoginDestination() {
+  const pendingAction = sessionStorage.getItem('reviveHubPendingAction');
+  sessionStorage.removeItem('reviveHubPendingAction');
+  return pendingAction === 'Sell' || pendingAction === 'Donate'
+    ? `./details.html?m=${pendingAction}`
+    : './profile.html';
+}
+
 function setMode(mode, updateUrl = true) {
   const showRegister = mode === 'register';
   loginForm.hidden = showRegister;
@@ -43,7 +51,7 @@ modeButtons.forEach((button) => {
 setMode(urlParams.get('mode') === 'register' ? 'register' : 'login', false);
 
 if (getSignedInEmail()) {
-  window.location.replace('./profile.html');
+  window.location.replace(getPostLoginDestination());
 }
 
 loginForm.addEventListener('submit', async (event) => {
@@ -62,7 +70,7 @@ loginForm.addEventListener('submit', async (event) => {
     }
 
     setSignedInEmail(user.email);
-    window.location.assign('./profile.html');
+    window.location.assign(getPostLoginDestination());
   } catch (error) {
     showMessage(error instanceof Error ? error.message : 'Unable to sign in. Please try again.');
   }
@@ -106,7 +114,7 @@ registerForm.addEventListener('submit', async (event) => {
     };
     saveUsers([...users, user]);
     setSignedInEmail(email);
-    window.location.assign('./profile.html');
+    window.location.assign(getPostLoginDestination());
   } catch (error) {
     showMessage(error instanceof Error ? error.message : 'Unable to create your account. Please try again.');
   }
