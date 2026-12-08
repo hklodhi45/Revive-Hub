@@ -263,6 +263,17 @@ main > section{
   bottom: 0;
   text-decoration: none;
 }
+.step-message{
+  color: #ffaaa1;
+  font-family: inter;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.details .input-container .step-message{
+  position: absolute;
+  left: 0;
+  bottom: 3.75rem;
+}
 
 /* condition */
 .condition{
@@ -326,6 +337,18 @@ main > section{
   font-size: 1rem;
   font-weight: 300;
   text-align: center;
+}
+.photo-note{
+  margin-top: 0.5rem;
+  color: #aab9ae;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+.condition .step-message{
+  margin-top: 0.75rem;
+}
+.choices[aria-invalid="true"] label{
+  border-color: #ffaaa1;
 }
 
 .cnd-three .choices{
@@ -399,6 +422,35 @@ main > section{
   position: relative;
   width: 20rem;
   height: 3rem;
+}
+.pickup .pickup-message{
+  max-width: 32rem;
+  margin: 0.5rem 0 1rem;
+  text-align: center;
+}
+.pickup .confirm{
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pickup .confirm:hover:not(:disabled){
+  background-color: #429918;
+  box-shadow: 0 0 1rem #6dff1e55;
+}
+.pickup .confirm:disabled{
+  cursor: default;
+  opacity: 0.75;
+}
+.submission-message{
+  max-width: 32rem;
+  margin-top: 1rem;
+  color: #b8e4a4;
+  font-family: inter;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.submission-message a{
+  color: #6dff1e;
 }
 
 /* pickup */

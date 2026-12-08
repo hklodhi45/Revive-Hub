@@ -100,56 +100,56 @@
         <img src="./Images/devices/smartphone.png" alt="">
         <h4>Smartphone</h4>
         <p>OnePlus, iPhone, Samsung & more</p>
-        <button><i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" aria-label="Select Smartphone"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="card">
         <img src="./Images/devices/laptop.png" alt="">
         <h4>Laptop</h4>
         <p>MacBook, Dell, HP, Lenovo & more</p>
-        <button><i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" aria-label="Select Laptop"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="card">
         <img src="./Images/devices/tablet.png" alt="">
         <h4>Tablet</h4>
         <p>iPad, Samsung, Lenovo & more</p>
-        <button><i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" aria-label="Select Tablet"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="card">
         <img src="./Images/devices/smartwatch.png" alt="">
         <h4>Smartwatch</h4>
         <p>Apple Watch, Samsung, Fitbit & more</p>
-        <button><i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" aria-label="Select Smartwatch"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="card">
         <img src="./Images/devices/headphone.png" alt="">
         <h4>Audio Gadgets</h4>
         <p>AirPods, Sony, JBL, Bose & more</p>
-        <button><i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" aria-label="Select Audio Gadgets"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="card">
         <img src="./Images/devices/monitor.png" alt="">
         <h4>Monitor</h4>
         <p>Dell, HP, LG, Samsung & more</p>
-        <button><i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" aria-label="Select Monitor"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="card">
         <img src="./Images/devices/gaming.png" alt="">
         <h4>Gaming Console</h4>
         <p>PlayStation, Xbox, Nintendo & more</p>
-        <button><i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" aria-label="Select Gaming Console"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="card">
         <img src="./Images/devices/other.png" alt="">
         <h4>Other Devices</h4>
         <p>Camera, Accessories & all other</p>
-        <button><i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" aria-label="Select Other Devices"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
     </section>
     <!-- details -->
     <section class="details">
       <div class="input-container">
         <h2>Brand</h2>
-        <input type="text" placeholder="eg. Samsung">
+        <input type="text" name="brand" placeholder="eg. Samsung" autocomplete="off" minlength="2" maxlength="60" required>
         <div class="egs">
           <span>Apple</span>
           <span>Samsung</span>
@@ -163,7 +163,7 @@
       </div>
       <div class="input-container">
         <h2>Model</h2>
-        <input type="text" placeholder="eg. Samsung S24 Ultra">
+        <input type="text" name="model" placeholder="eg. Samsung S24 Ultra" autocomplete="off" minlength="2" maxlength="80" required>
         <div class="egs">
           <span>M21 FE</span>
           <span>S24 Ultra</span>
@@ -175,7 +175,7 @@
       </div>
       <div class="input-container">
         <h2>RAM & Storage</h2>
-        <input type="text" placeholder="eg. 8GB / 128GB">
+        <input type="text" name="ramStorage" placeholder="eg. 8GB / 128GB" autocomplete="off" minlength="2" maxlength="40" required>
         <div class="egs">
           <span>6GB / 64GB</span>
           <span>8GB / 128GB</span>
@@ -187,8 +187,9 @@
       </div>
       <div class="input-container">
         <h2>Years Used</h2>
-        <input type="text" placeholder="eg. 6">
-        <button class="continue-btn">Continue</button>
+        <input type="number" name="yearsUsed" placeholder="eg. 6" min="0" max="80" step="1" required>
+        <p class="step-message" id="details-message" role="alert" aria-live="polite" hidden></p>
+        <button type="button" class="continue-btn">Continue</button>
       </div>
     </section>
     <!-- condition -->
@@ -196,45 +197,47 @@
       <div class="input-container cnd-one">
         <h2>Show us your device</h2>
         <p>Upload clear photos so we can assess its condition accurately.</p>
-        <input type="file" id="image">
-        <label for="image">
+        <input type="file" id="device-photo" name="devicePhoto" accept="image/*" required>
+        <label for="device-photo">
           <i class="hgi hgi-stroke hgi-rounded hgi-camera-add-01"></i>
-          <h3>Drag or Upload Image Here</h3>
+          <h3>Choose a device photo</h3>
         </label>
+        <p class="photo-note">Photo selection is local in this demo; it is not uploaded to a server.</p>
       </div>
       <div class="input-container cnd-two">
         <h2>Device Description</h2>
-        <p>Are there any problems with the device?</p>
-        <input type="text" id="image"
-          placeholder="e.g. Small scratches on the back, cracked screen, battery drains quickly, speaker has low volume...">
+        <p>Describe any problems, or enter “No known issues”.</p>
+        <input type="text" id="device-description" name="description" aria-label="Describe any device problems or enter no known issues"
+          placeholder="e.g. Small scratches on the back or battery drains quickly" minlength="3" maxlength="500" required>
       </div>
       <div class="input-container cnd-three">
         <h2>Overall Condition</h2>
         <div class="choices">
-          <input type="radio" id="new" name="condition">
+          <input type="radio" id="new" name="condition" value="Like New" required>
           <label for="new">
             <h2>Like New</h2>
             <p>Barely used with little to no visible wear</p>
           </label>
-          <input type="radio" id="good" name="condition">
+          <input type="radio" id="good" name="condition" value="Good">
           <label for="good">
             <h2>Good</h2>
             <p>Minor signs of use, fully functional</p>
           </label>
-          <input type="radio" id="fair" name="condition">
+          <input type="radio" id="fair" name="condition" value="Fair">
           <label for="fair">
             <h2>Fair</h2>
             <p>Visible wear or minor damage, but usable</p>
           </label>
-          <input type="radio" id="poor" name="condition">
+          <input type="radio" id="poor" name="condition" value="Poor">
           <label for="poor">
             <h2>Poor</h2>
             <p>Damaged or has functional issues</p>
           </label>
         </div>
-        <div class="continue-btn">
+        <p class="step-message" id="condition-message" role="alert" aria-live="polite" hidden></p>
+        <button type="button" class="continue-btn">
           Continue
-        </div>
+        </button>
       </div>
     </section>
     <!-- value & impact -->
@@ -242,26 +245,28 @@
       <h3>Estimated resale value</h3>
       <h1>₹8,499</h1>
       <p>Illustrative estimate — final value may vary after inspection.</p>
-      <button class="continue-btn">Continue</button>
+      <button type="button" class="continue-btn">Continue</button>
     </section>
     <!-- pickup / drop -->
     <section class="value pickup">
       <h3>Choose your preferred method</h3>
       <div class="method-choice">
-        <input type="radio" name="method" id="pickup">
+        <input type="radio" name="method" id="pickup" value="Doorstep Pickup" required>
         <label for="pickup">
           <i class="hgi hgi-stroke hgi-rounded hgi-truck-delivery"></i>
           <h2>Doorstep Pickup</h2>
           <p>We collect it form you</p>
         </label>
-        <input type="radio" name="method" id="drop">
+        <input type="radio" name="method" id="drop" value="Drop-off Center">
         <label for="drop">
           <i class="hgi hgi-stroke hgi-rounded hgi-location-08"></i>
           <h2>Drop-off Center</h2>
           <p>You bring it to us</p>
         </label>
       </div>
-      <a href="./home.html" class="confirm">Continue to confirmation</a>
+      <p class="step-message pickup-message" id="pickup-message" role="alert" aria-live="polite" hidden></p>
+      <button type="button" class="confirm">Submit request</button>
+      <p class="submission-message" id="submission-message" role="status" aria-live="polite" hidden></p>
     </section>
   </main>
 
